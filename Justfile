@@ -69,6 +69,7 @@ build-one service:
       company-context) just _build-company-context ;;
       proxy-sync) just _build-proxy-sync ;;
       codemode) just _build-codemode ;;
+      chart-renderer) just _build-chart-renderer ;;
       token-broker) just _build-token-broker ;;
       brain) just _build-brain ;;
       iron-proxy) just _build-iron-proxy ;;
@@ -93,6 +94,9 @@ _build-proxy-sync:
 
 _build-codemode:
     {{docker_build}} -t centaur-codemode:latest -f services/codemode/Dockerfile .
+
+_build-chart-renderer:
+    {{docker_build}} -t centaur-chart-renderer:latest -f services/chart-renderer/Dockerfile .
 
 _build-token-broker:
     {{docker_build}} -t centaur-token-broker:latest -f services/token-broker/Dockerfile .
